@@ -11,10 +11,15 @@
 */
 #include<iostream>
 #include<conio.h>
+#include <clocale>
 using namespace std;
 
-int main() {
+void interpretador (char* mensajeCifrado, int* decodificador, int tamanio);
 
+int main() {
+	
+	setlocale (LC_ALL, "spanish");
+	
     char mensajeCifrado[] = {
         ' ','A','E','I','O','U','a','e','i','o','u',
         'B','C','D','F','G','H','J','K','L','M','N','P','Q','R','S','T','V','W','X','Y','Z',
@@ -22,5 +27,24 @@ int main() {
     };
     int decodificador[] = { 2,17,-19,2,48,-44,35,-34,35,-42,2,44,1,-41,-6,2,4,40,5};
     //Seguir desde aqui el codigo a implementar
+    
+    int tamanio = sizeof(decodificador)/sizeof(decodificador[0]);
+    
+    interpretador(mensajeCifrado, decodificador, tamanio);
+    
 	return 0;
+}
+
+void interpretador (char* punteroMen, int* puntero_deco, int tamanio)
+{
+    cout << "Mensaje descifrado: ";
+    
+    for (int i = 0; i < tamanio; i++)
+    {
+        int valor = *(puntero_deco + i);
+        
+        punteroMen += valor;
+        
+        cout << *punteroMen;
+    }
 }

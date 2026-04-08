@@ -20,6 +20,7 @@
 
 using namespace std;
 
+const int tamanio = 53;
 char codificacionDecodificacion[] = {
         ' ','A','E','I','O','U','a','e','i','o','u',
         'B','C','D','F','G','H','J','K','L','M','N','P','Q','R','S','T','V','W','X','Y','Z',
@@ -28,13 +29,36 @@ char codificacionDecodificacion[] = {
 
 // Función para cifrar un mensaje utilizando el cifrado César
 void cifrarMensaje(char* m, int desplazamiento,char* code) {
-
+	
+	for (int i = 0; m[i]!='\0'; i++) 
+	{
+        for (int j = 0; j < 53; j++) 
+		{
+            if (m[i] == code[j]) 
+			{
+                int nuevaPosicion = (j + desplazamiento) % 53;
+                m[i] = code[nuevaPosicion];
+                break;
+            }
+        }
+    }
 }
 
 // Función para descifrar un mensaje utilizando el cifrado César
 void descifrarMensaje(char* m, int desplazamiento, char* code) {
 
-
+	for (int i = 0; m[i] != '\0'; i++) 
+	{
+        for (int j = 0; j < 53; j++) 
+		{
+            if (m[i] == code[j]) 
+			{
+                int nuevaPosicion = (j - (desplazamiento % 53) + 53) % 53;
+                m[i] = code[nuevaPosicion];
+                break;
+            }
+        }
+    }
 }
 
 int main() {
@@ -45,9 +69,9 @@ int main() {
     cout << "Digite desplazamiento: ";
     cin >> d;
     cifrarMensaje(mensaje, d,codificacionDecodificacion);
-    cout <<endl << "Digite mensaje descifrar: ";
-    cin >> mensaje;
+    cout <<"Mensaje Cifrado: "<<mensaje<<endl;
+    
     descifrarMensaje(mensaje, d, codificacionDecodificacion);
-
+	cout<<"Mensaje descifrado: "<<mensaje<<endl;
     return 0;
 }
